@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Consultation | Demo Medspa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FFFDF5;
+            --surface: #FAF7F0;
+            --surface-card: #FFFFFF;
+            --primary: #8B6B45;
+            --primary-light: #A48568;
+            --accent: #D4A853;
+            --text: #2B261F;
+            --text-light: #6B6055;
+            --white: #FFFFFF;
+            --border: #E8DED2;
+            --shadow: rgba(75, 54, 33, 0.1);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --font-display: 'DM Serif Display', Georgia, serif;
+            --font-body: 'DM Sans', sans-serif;
+            --radius: 4px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        h1, h2, h3 { font-family: var(--font-display); font-weight: 400; }
+        header {
+            padding: 20px 5%;
+            background: rgba(255,253,245,0.92);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header .logo { font-family: var(--font-display); font-size: 1.5rem; color: var(--primary); text-decoration: none; }
+        .container { max-width: 800px; margin: 0 auto; padding: 60px 5%; }
+
+        /* Quiz / Book a Call section */
+        .quiz-section {
+            padding: 100px 5%;
+            background-color: var(--bg);
+        }
+
+        .quiz-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 48px 40px;
+            width: 100%;
+            max-width: 640px;
+            margin: 0 auto;
+            box-shadow: 0 20px 50px var(--shadow);
+        }
+        @media (max-width: 600px) { .quiz-card { padding: 32px 24px; } }
+
+        .quiz-header { text-align: center; margin-bottom: 40px; }
+        .quiz-header h2 { font-size: clamp(1.75rem, 3.5vw, 2.25rem); margin-bottom: 12px; }
+        .quiz-header p { color: var(--text-light); }
+
+        .form-step { display: none; }
+        .form-step.active { display: block; animation: fadeIn 0.3s ease; }
+
+        .form-group { margin-bottom: 24px; }
+        .form-group label {
+            display: block; font-size: 0.85rem; font-weight: 600;
+            margin-bottom: 10px; color: var(--text); letter-spacing: 0.02em;
+        }
+
+        .form-group select,
+        .form-group input,
+        .form-group textarea {
+            width: 100%; padding: 14px 18px;
+            border: 1px solid var(--border); border-radius: var(--radius-sm);
+            font-family: var(--font-body); font-size: 1rem; color: var(--text);
+            background: var(--white); transition: var(--transition);
+        }
+        .form-group select:focus,
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none; border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(139, 107, 69, 0.1);
+        }
+
+        .radio-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+        .radio-option {
+            border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px;
+            cursor: pointer; transition: var(--transition); text-align: center;
+            background: var(--white);
+        }
+        .radio-option:hover { border-color: var(--accent); background: var(--accent-light); }
+        .radio-option input { display: none; }
+        .radio-option.selected { border-color: var(--primary); background: var(--primary); color: var(--white); }
+        .radio-option input:checked + span { color: inherit; }
+
+        .checkbox-group { display: flex; flex-direction: column; gap: 10px; }
+        .checkbox-option {
+            display: flex; align-items: center; gap: 10px; cursor: pointer;
+            font-size: 0.95rem; color: var(--text);
+        }
+        .checkbox-option input { width: 20px; height: 20px; accent-color: var(--primary); }
+
+        .form-nav { display: flex; justify-content: space-between; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); }
+        .quiz-submit { width: 100%; padding: 16px; font-size: 0.95rem; }
+
+        /* Progress indicator */
+        .progress-bar { height: 3px; background: var(--border); border-radius: 100px; margin-bottom: 32px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 100px; transition: width 0.4s ease; width: 25%; }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 14px 28px;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.03em;
+            transition: var(--transition);
+            border: 2px solid var(--primary);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-primary:hover {
+            background-color: var(--primary-light);
+            border-color: var(--primary-light);
+        }
+        .btn-primary:active { transform: translateY(0); }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--primary);
+            padding: 14px 28px;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.03em;
+            transition: var(--transition);
+            border: 2px solid var(--primary);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-ghost:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Scroll reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a class="logo" href="index.html">Demo Medspa</a>
+        <nav><a href="index.html" style="color: var(--text); text-decoration: none;">← Back to Home</a></nav>
+    </header>
+
+    <section class="quiz-section">
+        <div class="quiz-card">
+            <div class="quiz-header">
+                <h2>Let's Find Your Perfect Treatment</h2>
+                <p>A few quick questions to match you with the right clinician and your ideal protocol</p>
+            </div>
+
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+            <form onsubmit="handleQuizSubmit(event)">
+                <!-- Step 1: Location -->
+                <div class="form-step active" id="step1">
+                    <div class="form-group">
+                        <label for="location">Select Your Location</label>
+                        <select id="location" required>
+                            <option value="">Choose a studio</option>
+                            <option value="nyc">New York - Soho</option>
+                            <option value="toronto">Toronto - Yorkville</option>
+                            <option value="la">Los Angeles - Brentwood</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Step 2: Treatment Interest -->
+                <div class="form-step" id="step2">
+                    <div class="form-group">
+                        <label for="service">What are you looking for today?</label>
+                        <select id="service" required>
+                            <option value="">Select a treatment</option>
+                            <option value="glow">Signature Glow Facial</option>
+                            <option value="sculpt">Advanced Collagen Sculpt</option>
+                            <option value="laser">Laser Skin Renewal</option>
+                            <option value="custom">Custom Treatment Plan</option>
+                            <option value="unsure">Not sure - need guidance</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Step 3: How did you hear -->
+                <div class="form-step" id="step3">
+                    <div class="form-group">
+                        <label>How did you hear about us?</label>
+                        <div class="radio-group" id="sourceGroup">
+                            <label class="radio-option"><input type="radio" name="source" value="local" required><span>Locally / Word of mouth</span></label>
+                            <label class="radio-option"><input type="radio" name="source" value="social"><span>Instagram / Social Media</span></label>
+                            <label class="radio-option"><input type="radio" name="source" value="search"><span>Google Search</span></label>
+                            <label class="radio-option"><input type="radio" name="source" value="referral"><span>Friend / Referral</span></label>
+                            <label class="radio-option"><input type="radio" name="source" value="press"><span>Press / Magazine</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Contact info -->
+                <div class="form-step" id="step4">
+                    <div class="form-group">
+                        <label>Where should we send your confirmation?</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-option"><input type="checkbox" name="contact" value="email" checked> Email</label>
+                            <label class="checkbox-option"><input type="checkbox" name="contact" value="phone"> Phone</label>
+                            <label class="checkbox-option"><input type="checkbox" name="contact" value="text"> Text Message</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="you@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone (optional)</label>
+                        <input type="tel" id="phone" placeholder="(555) 000-0000">
+                    </div>
+                </div>
+
+                <div class="form-nav">
+                    <button type="button" class="btn-ghost" id="prevBtn" onclick="prevStep()">Back</button>
+                    <button type="button" class="btn-primary" id="nextBtn" onclick="nextStep()">Next</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        function updateProgress() {
+            const pct = (currentStep / totalSteps) * 100;
+            document.getElementById('progressFill').style.width = pct + '%';
+        }
+
+        function showStep(step) {
+            document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+            document.getElementById('prevBtn').style.display = step === 1 ? 'none' : 'inline-flex';
+            document.getElementById('nextBtn').textContent = step === totalSteps ? 'Submit & Book' : 'Next';
+            currentStep = step;
+            updateProgress();
+        }
+
+        function nextStep() {
+            const currentForm = document.getElementById('step' + currentStep);
+            const required = currentForm.querySelectorAll('[required]');
+            let valid = true;
+            required.forEach(el => {
+                if (el.type === 'radio') {
+                    const group = document.querySelectorAll('input[name="' + el.name + '"]');
+                    const checked = Array.from(group).some(r => r.checked);
+                    if (!checked) { valid = false; el.closest('.radio-group').style.borderColor = 'var(--primary)'; }
+                } else if (!el.value) { valid = false; el.style.borderColor = 'var(--primary)'; }
+            });
+            if (!valid) return;
+            if (currentStep < totalSteps) showStep(currentStep + 1);
+            else document.querySelector('form').dispatchEvent(new Event('submit'));
+        }
+
+        function prevStep() {
+            if (currentStep > 1) showStep(currentStep - 1);
+        }
+
+        // Radio option visual selection
+        document.querySelectorAll('.radio-option').forEach(opt => {
+            opt.addEventListener('click', function() {
+                const input = this.querySelector('input');
+                if (input) {
+                    document.querySelectorAll('.radio-option').forEach(o => o.classList.remove('selected'));
+                    this.classList.add('selected');
+                    input.checked = true;
+                }
+            });
+        });
+
+        function handleQuizSubmit(e) {
+            e.preventDefault();
+            const location = document.getElementById('location').value;
+            const service = document.getElementById('service').value;
+            const source = document.querySelector('input[name="source"]:checked')?.value;
+            const contacts = Array.from(document.querySelectorAll('input[name="contact"]:checked')).map(i => i.value).join(', ');
+            const name = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+
+            if (!location || !service || !source || !contacts) {
+                alert('Please complete all required steps.');
+                return;
+            }
+
+            const serviceLabels = {
+                glow: 'Signature Glow Facial',
+                sculpt: 'Advanced Collagen Sculpt',
+                laser: 'Laser Skin Renewal',
+                custom: 'Custom Treatment Plan',
+                unsure: 'Guidance Needed'
+            };
+
+            const locationLabels = { nyc: 'New York - Soho', toronto: 'Toronto - Yorkville', la: 'Los Angeles - Brentwood' };
+
+            alert('Thank you, ' + name + '!\n\nYour consultation request:\n• Location: ' + locationLabels[location] +
+                  '\n• Treatment: ' + serviceLabels[service] +
+                  '\n• Heard via: ' + source +
+                  '\n• Contact: ' + contacts +
+                  '\n• Email: ' + email + (phone ? '\n• Phone: ' + phone : '') +
+                  '\n\nOur care team will reach out within 24 hours to schedule your complimentary consultation.');
+
+            e.target.reset();
+            document.querySelectorAll('.radio-option').forEach(o => o.classList.remove('selected'));
+            showStep(1);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+        });
+
+        // Set initial step
+        showStep(1);
+    </script>
+</body>
+</html>

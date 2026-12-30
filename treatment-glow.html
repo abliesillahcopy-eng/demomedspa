@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signature Glow Facial | Demo Medspa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FFFDF5;
+            --surface: #FAF7F0;
+            --surface-card: #FFFFFF;
+            --primary: #8B6B45;
+            --primary-light: #A48568;
+            --accent: #D4A853;
+            --text: #2B261F;
+            --text-light: #6B6055;
+            --white: #FFFFFF;
+            --border: #E8DED2;
+            --shadow: rgba(75, 54, 33, 0.1);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --font-display: 'DM Serif Display', Georgia, serif;
+            --font-body: 'DM Sans', sans-serif;
+            --radius: 4px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-body); background-color: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3 { font-family: var(--font-display); font-weight: 400; }
+        header { padding: 20px 5%; background: rgba(255,253,245,0.92); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        header .logo { font-family: var(--font-display); font-size: 1.5rem; color: var(--primary); text-decoration: none; }
+        .container { max-width: 800px; margin: 0 auto; padding: 60px 5%; }
+        .hero-image { width: 100%; height: 400px; object-fit: cover; border-radius: var(--radius); margin-bottom: 30px; }
+        .btn-primary { background: var(--primary); color: var(--white); padding: 16px 32px; border-radius: var(--radius); text-decoration: none; font-weight: 600; display: inline-block; margin-top: 20px; }
+        .btn-primary:hover { background: var(--primary-light); }
+        .details { margin-top: 30px; padding: 20px; background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); }
+        .details p { margin-bottom: 10px; color: var(--text-light); }
+        .details b { color: var(--text); }
+    </style>
+</head>
+<body>
+    <header>
+        <a class="logo" href="index.html">Demo Medspa</a>
+        <nav><a href="index.html" style="color: var(--text); text-decoration: none;">Home</a></nav>
+    </header>
+
+    <div class="container">
+        <img src="pinkybackground.jpg" alt="Signature Glow Facial treatment" class="hero-image">
+        <h1>Signature Glow Facial</h1>
+        <p style="color: var(--text-light); font-size: 1.1rem;">Our Signature Glow Facial is a 60-minute deeply nourishing treatment that combines seasonal botanical extracts, gentle enzymatic exfoliation, and lymphatic drainage massage to reveal your natural radiance. This holistic approach hydrates, brightens, and calms the skin while promoting long-term wellness from within.</p>
+
+        <div class="details">
+            <p><b>Duration:</b> 60 minutes</p>
+            <p><b>Best For:</b> Dull, dry, or congested skin; all skin types including sensitive. Ideal for achieving an initial glow or preparing for special events.</p>
+            <p><b>Key Ingredients:</b> Organic botanical extracts rich in antioxidants, fruit enzymes for gentle resurfacing, and medical-grade hyaluronic acid for deep hydration.</p>
+            <p><b>Downtime:</b> None. You can return to your day immediately after the treatment.</p>
+            <p><b>Results Timeline:</b> Visible improvements in 1-2 sessions. Peak hydration lasts 4-6 weeks with regular maintenance.</p>
+        </div>
+
+        <a href="quiz.html" class="btn-primary">Book a Free Call with Us</a>
+    </div>
+
+    <script>
+        if (window.location.hash === '#quiz') {
+            window.addEventListener('load', function() {
+                window.location.href = 'index.html#quiz';
+            });
+        }
+    </script>
+</body>
+</html>

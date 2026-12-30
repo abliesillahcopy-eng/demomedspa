@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Treatment Plan | Demo Medspa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FFFDF5;
+            --surface: #FAF7F0;
+            --surface-card: #FFFFFF;
+            --primary: #8B6B45;
+            --primary-light: #A48568;
+            --accent: #D4A853;
+            --text: #2B261F;
+            --text-light: #6B6055;
+            --white: #FFFFFF;
+            --border: #E8DED2;
+            --shadow: rgba(75, 54, 33, 0.1);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --font-display: 'DM Serif Display', Georgia, serif;
+            --font-body: 'DM Sans', sans-serif;
+            --radius: 4px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-body); background-color: var(--bg); color: var(--text); line-height: 1.6; }
+        h1, h2, h3 { font-family: var(--font-display); font-weight: 400; }
+        header { padding: 20px 5%; background: rgba(255,253,245,0.92); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        header .logo { font-family: var(--font-display); font-size: 1.5rem; color: var(--primary); text-decoration: none; }
+        .container { max-width: 800px; margin: 0 auto; padding: 60px 5%; }
+        .hero-image { width: 100%; height: 400px; object-fit: cover; border-radius: var(--radius); margin-bottom: 30px; }
+        .btn-primary { background: var(--primary); color: var(--white); padding: 16px 32px; border-radius: var(--radius); text-decoration: none; font-weight: 600; display: inline-block; margin-top: 20px; }
+        .btn-primary:hover { background: var(--primary-light); }
+        .details { margin-top: 30px; padding: 20px; background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); }
+        .details p { margin-bottom: 10px; color: var(--text-light); }
+        .details b { color: var(--text); }
+    </style>
+</head>
+<body>
+    <header>
+        <a class="logo" href="index.html">Demo Medspa</a>
+        <nav><a href="index.html" style="color: var(--text); text-decoration: none;">Home</a></nav>
+    </header>
+
+    <div class="container">
+        <img src="pinkybackground.jpg" alt="Custom Treatment Plan" class="hero-image">
+        <h1>Custom Treatment Plan</h1>
+        <p style="color: var(--text-light); font-size: 1.1rem;">Our Custom Treatment Plan represents the pinnacle of personalised aesthetic care. Through a comprehensive 45-minute consultation, we conduct a full skin analysis, review your lifestyle and goals, and collaborate with you to develop a multi-step protocol uniquely suited to your needs. This could include a combination of facials, laser therapy, microneedling, and at-home care products tailored to your specific concerns.</p>
+
+        <div class="details">
+            <p><b>Duration:</b> Varies — initial consultation is 45 minutes; subsequent treatments are customized to your plan</p>
+            <p><b>Best For:</b> Complex skin concerns, multiple aesthetic goals, or anyone seeking a truly individualized approach that considers your unique skin type, sensitivity, and lifestyle.</p>
+            <p><b>How It Works:</b> During your consultation, our clinician performs a comprehensive skin analysis under calibrated lighting, discusses your health history and aesthetic goals, reviews your daily routine, and designs a multi-step protocol that may combine in-office treatments with at-home care products that are gentle yet effective.</p>
+            <p><b>Timeline:</b> Typically a 6–12 week series, customized to your response and evolving goals. We reassess and adjust your plan at each stage.</p>
+            <p><b>Investment:</b> Pricing varies based on your individual needs and the number of sessions required. Your consultation includes a detailed treatment plan with transparent pricing.</p>
+        </div>
+
+        <a href="quiz.html" class="btn-primary">Book a Free Call with Us</a>
+    </div>
+
+    <script>
+        if (window.location.hash === '#quiz') {
+            window.addEventListener('load', function() {
+                window.location.href = 'index.html#quiz';
+            });
+        }
+    </script>
+</body>
+</html>

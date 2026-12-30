@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Medspa - Pure Natural Beauty</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Cream white palette */
+            --bg: #FFFDF5;
+            --surface: #FAF7F0;
+            --surface-card: #FFFFFF;
+            --primary: #8B6B45;       /* Warm cocoa brown */
+            --primary-light: #A48568;  /* Lighter cocoa brown */
+            --accent: #D4A853;         /* Warm gold accent */
+            --accent-light: #E8C472;
+            --danger: #C53030;         /* Warm red for labels */
+            --text: #2B261F;
+            --text-light: #6B6055;
+            --white: #FFFFFF;
+            --border: #E8DED2;
+            --shadow: rgba(75, 54, 33, 0.1);
+            --shadow-hover: rgba(75, 54, 33, 0.2);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --font-display: 'DM Serif Display', Georgia, serif;
+            --font-body: 'DM Sans', sans-serif;
+            --radius: 4px;
+            --radius-sm: 4px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, .logo {
+            font-family: var(--font-display);
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+        }
+
+        /* Header — mobile first, shrunken contents */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: rgba(255, 253, 245, 0.65);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(232, 222, 210, 0.4);
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 5%;
+        }
+
+        header .logo {
+            font-size: 1.15rem;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.03em;
+        }
+
+        header .hamburger {
+            display: block;
+            background: transparent;
+            border: none;
+            padding: 6px;
+            cursor: pointer;
+            z-index: 101;
+        }
+
+        /* Mobile: horizontal nav hidden; slide-over menu handles navigation */
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            position: relative;
+            transition: var(--transition);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* Desktop: show horizontal nav, hide hamburger */
+        @media (min-width: 601px) {
+            header { padding: 10px 5%; }
+            header .logo { font-size: 1.4rem; }
+            header .hamburger { display: none; }
+            .nav-links {
+                display: flex;
+                position: static;
+                background: transparent;
+                border: none;
+                padding: 0;
+                gap: 26px;
+            }
+            .nav-links .btn-primary {
+                padding: 10px 20px;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Mobile menu slide-over */
+        .mobile-menu {
+            position: fixed;
+            top: 0; right: 0;
+            width: 280px;
+            max-height: 100vh;
+            background: var(--surface);
+            border-left: 1px solid var(--border);
+            z-index: 100;
+            padding: 72px 24px 24px;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: -12px 0 24px rgba(0,0,0,0.02);
+        }
+        .mobile-menu.active { transform: translateX(0); }
+        .mobile-menu ul { display: flex; flex-direction: column; gap: 20px; list-style: none; }
+        .mobile-menu a { font-size: 1.05rem; font-weight: 600; color: var(--text); text-decoration: none; }
+        .mobile-menu .btn-primary { width: 100%; justify-content: center; padding: 12px; }
+
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 14px 28px;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.03em;
+            transition: var(--transition);
+            border: 2px solid var(--primary);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-primary:hover {
+            background-color: var(--primary-light);
+            border-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px var(--shadow-hover);
+        }
+        .btn-primary:active { transform: translateY(0); }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            padding: 14px 28px;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.03em;
+            transition: var(--transition);
+            border: 2px solid var(--primary);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text);
+            padding: 12px 24px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-body);
+            font-weight: 500;
+            font-size: 0.9rem;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-ghost:hover { border-color: var(--accent); color: var(--primary); background: var(--accent-light); }
+
+        /* Views */
+        .view { display: none; }
+        .view.active { display: block; animation: fadeIn 0.5s ease forwards; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============ HERO SECTION ============ */
+        .hero {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 5%;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.55)), url('groupphoto.jpg');
+            background-size: cover;
+            background-position: center;
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+            color: var(--white);
+        }
+
+        @keyframes heroReveal {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+            animation: heroReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            line-height: 1.15;
+            margin-bottom: 16px;
+            color: var(--white);
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            animation: fadeSlideUp 0.5s ease 0.35s both;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeSlideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 1.8vw, 1.25rem);
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 32px;
+            max-width: 540px;
+            line-height: 1.6;
+            animation: fadeSlideUp 0.5s ease 0.5s both;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .hero-cta {
+            animation: fadeSlideUp 0.5s ease 0.65s both;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .hero-cta .btn-primary {
+            background: var(--white);
+            color: var(--text);
+            border-color: var(--white);
+            padding: 16px 36px;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+        .hero-cta .btn-primary:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+        }
+
+        /* ============ TREATMENTS SECTION ============ */
+        .most-popular {
+            padding: 60px 5%;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+        }
+        .most-popular .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .most-popular .section-header h2 {
+            font-size: clamp(1.75rem, 4vw, 2.25rem);
+            color: var(--text);
+            margin-bottom: 16px;
+        }
+        .most-popular .section-header p {
+            color: var(--text-light);
+            font-size: 1.05rem;
+        }
+        .treatment-list {
+            display: grid;
+            gap: 30px;
+        }
+        @media (min-width: 601px) {
+            .treatment-list {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+        .treatment-list li {
+            background: var(--surface-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px 24px;
+            transition: var(--transition);
+        }
+        .treatment-list li:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+        .treatment-list h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+        .treatment-list .desc {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+
+        .treatments {
+            padding: 100px 5%;
+            background-color: var(--bg);
+        }
+
+        .section-header { text-align: center; max-width: 700px; margin: 0 auto 60px; }
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+        .section-header p { color: var(--text-light); font-size: 1.05rem; }
+
+        .treatments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .treatment-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .treatment-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        .treatment-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-6px);
+            box-shadow: 0 24px 48px var(--shadow-hover);
+        }
+        .treatment-card:hover::before { transform: scaleX(1); }
+
+        .treatment-card .most-requested-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--danger);
+            color: var(--white);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 20px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            z-index: 3;
+        }
+
+        .treatment-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--accent-light);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .treatment-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+        .treatment-card .desc { color: var(--text-light); font-size: 0.95rem; margin-bottom: 24px; flex: 1; }
+
+        .price-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+        .price-current { font-family: var(--font-display); font-size: 1.75rem; color: var(--primary); }
+        .price-original { font-size: 0.85rem; color: var(--text-light); text-decoration: line-through; }
+
+        .treatment-card .btn-outline { width: 100%; }
+
+        /* ============ STORY / PHILOSOPHY SECTION ============ */
+        .story-section {
+            padding: 100px 5%;
+            background-color: var(--surface);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        @media (max-width: 900px) {
+            .story-section { grid-template-columns: 1fr; text-align: center; }
+        }
+
+        .story-content h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); margin-bottom: 24px; }
+        .story-content p { color: var(--text-light); font-size: 1.05rem; line-height: 1.8; margin-bottom: 18px; }
+
+        .story-image { position: relative; border-radius: var(--radius); overflow: hidden; }
+        .story-image img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4/5;
+            object-fit: cover;
+        }
+
+        .eco-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 32px;
+        }
+        .eco-badge {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            padding: 10px 20px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+        .eco-badge:hover { border-color: var(--accent); color: var(--primary); background: var(--accent-light); }
+
+        /* ============ TESTIMONIALS SECTION ============ */
+        .testimonial-section {
+            padding: 100px 5%;
+            background-color: var(--surface);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        @media (max-width: 900px) { .testimonials-grid { grid-template-columns: 1fr; } }
+
+        .testimonial-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px;
+            transition: var(--transition);
+        }
+        .testimonial-card:hover { border-color: var(--accent); box-shadow: 0 16px 32px var(--shadow); }
+
+        .stars { color: var(--accent); font-size: 1rem; margin-bottom: 16px; letter-spacing: 2px; }
+        .testimonial-card p { font-size: 0.95rem; line-height: 1.7; color: var(--text); margin-bottom: 20px; font-style: italic; }
+        .testimonial-author { display: flex; align-items: center; gap: 12px; }
+        .author-avatar {
+            width: 44px; height: 44px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+            display: flex; align-items: center; justify-content: center;
+            color: var(--white); font-weight: 600; font-size: 0.85rem;
+        }
+        .author-info strong { display: block; color: var(--text); font-size: 0.9rem; }
+        .author-info span { color: var(--text-light); font-size: 0.8rem; }
+
+        /* ============ BEFORE/AFTER SECTION ============ */
+        .before-after-section {
+            padding: 100px 5%;
+            background-color: var(--surface);
+        }
+
+        .before-after-wrapper {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .before-after-image {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 20px 40px var(--shadow);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .before-after-image img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+        }
+        .before-after-caption {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(43, 38, 31, 0.85));
+            color: var(--white);
+            padding: 40px 24px 24px;
+            font-size: 1rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* ============ FAQ SECTION ============ */
+        .faq-section {
+            padding: 60px 5% 40px;
+            background-color: var(--bg);
+        }
+
+        .faq-list { max-width: 800px; margin: 0 auto; }
+        .faq-item {
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+            overflow: hidden;
+            background: var(--surface-card);
+            transition: var(--transition);
+        }
+        .faq-item:hover { border-color: var(--accent); box-shadow: 0 8px 24px var(--shadow); }
+
+        .faq-question {
+            padding: 22px 28px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--surface);
+            transition: var(--transition);
+            font-family: var(--font-body);
+        }
+        .faq-question:hover { background: var(--accent-light); color: var(--primary); }
+
+        .faq-icon { color: var(--primary); transition: transform 0.3s ease; flex-shrink: 0; margin-left: 16px; }
+        .faq-item.active .faq-icon { transform: rotate(180deg); }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 28px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            transition: all 0.4s ease;
+        }
+        .faq-item.active .faq-answer { max-height: 400px; padding: 0 28px 28px; }
+
+        /* ============ QUIZ / BOOK A CALL VIEW ============ */
+        .quiz-view {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 5%;
+            background: linear-gradient(135deg, var(--surface) 0%, var(--bg) 100%);
+        }
+
+        .quiz-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 48px 40px;
+            width: 100%;
+            max-width: 640px;
+            box-shadow: 0 20px 50px var(--shadow);
+        }
+        @media (max-width: 600px) { .quiz-card { padding: 32px 24px; } }
+
+        .quiz-header { text-align: center; margin-bottom: 40px; }
+        .quiz-header h2 { font-size: clamp(1.75rem, 3.5vw, 2.25rem); margin-bottom: 12px; }
+        .quiz-header p { color: var(--text-light); }
+
+        .form-step { display: none; }
+        .form-step.active { display: block; animation: fadeIn 0.3s ease; }
+
+        .form-group { margin-bottom: 24px; }
+        .form-group label {
+            display: block; font-size: 0.85rem; font-weight: 600;
+            margin-bottom: 10px; color: var(--text); letter-spacing: 0.02em;
+        }
+
+        .form-group select,
+        .form-group input,
+        .form-group textarea {
+            width: 100%; padding: 14px 18px;
+            border: 1px solid var(--border); border-radius: var(--radius-sm);
+            font-family: var(--font-body); font-size: 1rem; color: var(--text);
+            background: var(--white); transition: var(--transition);
+        }
+        .form-group select:focus,
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none; border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(139, 107, 69, 0.1);
+        }
+
+        .radio-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+        .radio-option {
+            border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px;
+            cursor: pointer; transition: var(--transition); text-align: center;
+            background: var(--white);
+        }
+        .radio-option:hover { border-color: var(--accent); background: var(--accent-light); }
+        .radio-option input { display: none; }
+        .radio-option.selected { border-color: var(--primary); background: var(--primary); color: var(--white); }
+        .radio-option input:checked + span { color: inherit; }
+
+        .checkbox-group { display: flex; flex-direction: column; gap: 10px; }
+        .checkbox-option {
+            display: flex; align-items: center; gap: 10px; cursor: pointer;
+            font-size: 0.95rem; color: var(--text);
+        }
+        .checkbox-option input { width: 20px; height: 20px; accent-color: var(--primary); }
+
+        .form-nav { display: flex; justify-content: space-between; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); }
+        .quiz-submit { width: 100%; padding: 16px; font-size: 0.95rem; }
+
+        /* Progress indicator */
+        .progress-bar { height: 3px; background: var(--border); border-radius: 100px; margin-bottom: 32px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 100px; transition: width 0.4s ease; width: 25%; }
+
+        /* ============ ABOUT VIEW ============ */
+        .about-view { padding: 80px 5%; }
+        .about-container { max-width: 1100px; margin: 0 auto; }
+        .about-header { text-align: center; margin-bottom: 60px; }
+        .about-header h1 { font-size: clamp(2.5rem, 4vw, 3.5rem); margin-bottom: 16px; }
+        .about-header p { color: var(--text-light); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+        @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } }
+
+        .about-image { border-radius: var(--radius); overflow: hidden; }
+        .about-image img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+
+        .about-values { display: flex; flex-direction: column; gap: 32px; }
+        .value-item { padding-left: 24px; border-left: 2px solid var(--accent); position: relative; }
+        .value-item::before {
+            content: ''; position: absolute; left: -6px; top: 0; width: 10px; height: 10px;
+            background: var(--accent); border-radius: 50%; border: 3px solid var(--bg);
+        }
+        .value-item h3 { font-size: 1.4rem; margin-bottom: 12px; }
+        .value-item p { color: var(--text-light); line-height: 1.7; }
+
+        .about-cta { margin-top: 40px; text-align: center; }
+
+        /* ============ FOOTER ============ */
+        /* Promo banner side-scroll animation */
+.promo-banner {
+    background-color: var(--primary);
+    color: var(--white);
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    text-transform: uppercase;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+}
+.promo-banner::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: scrollShine 3s infinite;
+}
+.promo-banner span {
+    position: relative;
+    z-index: 1;
+}
+@keyframes scrollShine {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.promo-banner .promo-banner-content {
+    display: inline-block;
+    animation: scrollText 20s linear infinite;
+}
+@keyframes scrollText {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+.promo-scroll-indicator {
+    position: fixed;
+    bottom: 40px; right: 40px;
+    font-size: 0.7rem;
+    color: var(--primary);
+    animation: bounce 2s infinite;
+}
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+footer {
+    padding: 60px 5% 30px;
+    background-color: var(--primary);
+    color: var(--white);
+}
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; max-width: 1200px; margin: 0 auto 40px; }
+        @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 600px) { .footer-grid { grid-template-columns: 1fr; } }
+
+        .footer-brand .logo { color: var(--white); font-size: 1.75rem; display: block; margin-bottom: 16px; }
+        .footer-brand p { color: rgba(255,255,255,0.7); font-size: 0.95rem; line-height: 1.7; max-width: 300px; }
+        .footer-column h4 { font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 20px; }
+        .footer-column ul { list-style: none; }
+        .footer-column li { margin-bottom: 12px; }
+        .footer-column a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.9rem; transition: var(--transition); }
+        .footer-column a:hover { color: var(--accent); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; text-align: center; color: rgba(255,255,255,0.5); font-size: 0.85rem; }
+
+        /* ============ LEARN MORE INTRO ============ */
+        .learn-more-intro {
+            padding: 100px 5% 80px;
+            background: var(--bg);
+            text-align: center;
+        }
+        .learn-more-container { max-width: 700px; margin: 0 auto; }
+        .learn-more-title {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            margin-bottom: 16px;
+            color: var(--text);
+            font-weight: 400;
+        }
+        .learn-more-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* ============ SCROLL REVEAL ANIMATIONS ============ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+
+        /* ============ FIRST VISIT POPUP ============ */
+        .first-visit-popup {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s;
+        }
+        .first-visit-popup.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .popup-content {
+            background: var(--surface-card);
+            border-radius: var(--radius);
+            max-width: 480px;
+            width: 90%;
+            padding: 32px;
+            position: relative;
+            text-align: center;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.15);
+        }
+        .popup-title {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            color: var(--text);
+            margin-bottom: 16px;
+            font-family: var(--font-display);
+        }
+        .popup-text {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+        .popup-cta {
+            margin-bottom: 20px;
+        }
+        .popup-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            color: var(--text-light);
+            cursor: pointer;
+            padding: 4px;
+        }
+        .popup-close:hover { color: var(--text); }
+        .popup-fomo {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Promo Banner -->
+    <div class="promo-banner">
+        <div class="promo-banner-content">
+            <span>Holiday Offer: 20% Off All Seasonal Treatments</span>
+        </div>
+    </div>
+
+    <!-- Side-scroll indicator for promo banner -->
+    <div class="promo-scroll-indicator">
+        <span>scroll ↓</span>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <a class="logo" onclick="showView('home')">Demo Medspa</a>
+        <!-- Hamburger menu for mobile -->
+        <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Open menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 12h24"/>
+                <path d="M3 6h24"/>
+                <path d="M3 18h24"/>
+            </svg>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a onclick="showView('home')">Home</a></li>
+            <li><a onclick="showView('about')">Our Philosophy</a></li>
+            <li><button class="btn-primary" onclick="showView('quiz')">Book a Free Call</button></li>
+        </ul>
+    </header>
+
+    <!-- Mobile menu overlay -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a onclick="toggleMobileMenu(); showView('home')">Home</a></li>
+            <li><a onclick="toggleMobileMenu(); showView('about')">Our Philosophy</a></li>
+            <li><a onclick="toggleMobileMenu(); showView('quiz')">Book a Free Call</a></li>
+        </ul>
+    </div>
+
+    <!-- HOME VIEW -->
+    <div id="home-view" class="view active">
+        <!-- Hero -->
+        <section class="hero reveal">
+            <div class="hero-content">
+                <h1>5x More Camera Confidence</h1>
+                <p>Natural treatments for camera-ready skin.</p>
+                <div class="hero-cta">
+                    <a class="btn-primary" href="quiz.html" onclick="showView('quiz'); return false;">Book a Free Consultation</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Learn More intro section - moved above treatments -->
+        <section class="learn-more-intro reveal">
+            <div class="learn-more-container">
+                <h2 class="learn-more-title">Treatments with intention</h2>
+                <p class="learn-more-subtitle">Every protocol begins with a conversation, a skin analysis, and a plan built around your goals. Our treatments are designed to support your skin's natural function, not mask what it needs.</p>
+            </div>
+        </section>
+
+        <!-- Treatments -->
+        <section class="treatments reveal">
+            <div class="treatments-grid">
+                <article class="treatment-card">
+                    <span class="most-requested-badge">Most Requested</span>
+                    <img src="pinkybackground.jpg" alt="Signature Glow Facial treatment" style="position: absolute; top: 0; left: 0; width: 100%; height: 200px; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; z-index: 0;">
+                    <div style="position: relative; z-index: 1; padding-top: 200px;">
+                        <div class="treatment-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                        </div>
+                        <h3>Signature Glow Facial</h3>
+                        <p class="desc">Deeply nourishing organic facial with seasonal botanicals, enzymatic exfoliation, and lymphatic drainage massage.</p>
+                        <div class="price-row" style="display: none;">
+                            <span class="price-current">$185</span>
+                            <span class="price-original">$235</span>
+                        </div>
+                        <a class="btn-outline see-more-btn" href="treatment-glow.html">Learn More</a>
+                    </div>
+                </article>
+
+                <article class="treatment-card">
+                    <article class="treatment-card" style="background: var(--surface-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 36px 24px; transition: var(--transition); position: relative; overflow: hidden;">
+                    <img src="closeyoureyes.jpg" alt="Serene medspa facial treatment room" style="position: absolute; top: 0; left: 0; width: 100%; height: 200px; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; z-index: 0;">
+                    <div style="position: relative; z-index: 1; padding-top: 200px;">
+                        <h3>Advanced Collagen Sculpt</h3>
+                        <p class="desc">A lifting treatment that is not invasive, using plant peptide complexes and microcurrent technology for natural contouring.</p>
+                        <div class="price-row" style="display: none;">
+                            <span class="price-current">$345</span>
+                            <span class="price-original">$430</span>
+                        </div>
+                        <a class="btn-outline see-more-btn" href="treatment-sculpt.html">Learn More</a>
+                    </div>
+                </article>
+
+                <article class="treatment-card" style="background: var(--surface-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 36px 24px; transition: var(--transition); position: relative; overflow: hidden;">
+                    <img src="beforeandafter.jpg" alt="Before and after collagen sculpting results" style="position: absolute; top: 0; left: 0; width: 100%; height: 200px; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; z-index: 0;">
+                    <div style="position: relative; z-index: 1; padding-top: 200px;">
+                        <h3>Laser Skin Renewal</h3>
+                        <p class="desc">Gentle fractional laser with cooling technology - minimal downtime, maximum radiance. Safe for all skin tones.</p>
+                        <div class="price-row" style="display: none;">
+                            <span class="price-current">$425</span>
+                            <span class="price-original">$525</span>
+                        </div>
+                        <a class="btn-outline see-more-btn" href="treatment-laser.html">Learn More</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Most Popular Treatments -->
+        <section class="most-popular reveal reveal-delay-1">
+            <div class="section-header">
+                <h2>Our Most Popular Treatments</h2>
+                <p>Discover our most sought-after treatments for radiant skin</p>
+            </div>
+            <ul class="treatment-list">
+                <li>
+                    <h3>Signature Glow Facial</h3>
+                    <p class="desc">Deeply nourishing organic facial with seasonal botanicals and lymphatic drainage massage.</p>
+                </li>
+                <li>
+                    <h3>Advanced Collagen Sculpt</h3>
+                    <p class="desc">Radiofrequency and ultrasound therapy for firming and contouring.</p>
+                </li>
+                <li>
+                    <h3>Laser Skin Renewal</h3>
+                    <p class="desc">Fractional laser technology for texture improvement and pigment reduction.</p>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Philosophy / Story -->
+        <section class="story-section reveal reveal-delay-2">
+            <div class="story-content">
+                <h2>Our goal is not only to make you look gorgeous but also happy</h2>
+                <p>We combine clinical expertise with absolute tranquility. Beyond the surface, we believe true beauty radiates from within - and from how we treat our planet.</p>
+                <p>Every product we use is vetted for clean ingredients and sustainable sourcing. Our linens are organic cotton. Our packaging is refillable or recyclable. Because luxury shouldn't come at the cost of our earth.</p>
+                <div class="eco-badges">
+                    <span class="eco-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>Carbon Neutral</span>
+                    <span class="eco-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M8 12l3 3 7-7"/></svg>Leaping Bunny Certified</span>
+                    <span class="eco-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg>Refillable Packaging</span>
+                    <span class="eco-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M8 14l3 3 5-5"/></svg>Organic Ingredients</span>
+                </div>
+            </div>
+            <div class="story-image">
+                <img src="groupphoto2.jpg" alt="Client enjoying natural facial treatment" loading="lazy">
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonial-section reveal reveal-delay-2">
+            <div class="section-header">
+                <h2>Real Results, Real People</h2>
+                <p>Hear from clients who've experienced the difference of conscious beauty</p>
+            </div>
+            <div class="testimonials-grid">
+                <article class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Finally comfortable on camera without any filter. My skin has never looked this healthy - and I love knowing the products are clean and sustainable."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SV</div>
+                        <div class="author-info">
+                            <strong>Sophia Vance</strong>
+                            <span>Marketing Director, 28</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"The Collagen Sculpt treatment gave me definition I didn't think was possible without injections. Subtle, natural, and the team genuinely cares about ingredients."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MT</div>
+                        <div class="author-info">
+                            <strong>Marcus Thorne</strong>
+                            <span>Entrepreneur, 35</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Best experience ever. From the organic cotton robes to the refillable serum you can take home, every detail feels intentional. My sensitive skin has never reacted better."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ER</div>
+                        <div class="author-info">
+                            <strong>Elena Rodriguez</strong>
+                            <span>Artist, 29</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Before/After -->
+        <section class="before-after-section reveal reveal-delay-1">
+            <div class="section-header">
+                <h2>Visible Transformation</h2>
+                <p>Real clients, unretouched results after treatment series</p>
+            </div>
+            <div class="before-after-wrapper">
+                <div class="before-after-image">
+                    <img src="beforeandafter2.jfif" alt="Before and after treatment results" loading="lazy">
+                    <div class="before-after-caption">Before &amp; After - 6 Week Treatment Series</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Book a Call CTA -->
+        <section class="cta-section reveal reveal-delay-1" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+            <div style="max-width: 700px; margin: 0 auto; text-align: center;">
+                <h2 style="font-size: clamp(2rem, 3.5vw, 2.75rem); margin-bottom: 16px; color: var(--text);">Ready to Begin?</h2>
+                <p style="font-size: 1.1rem; color: var(--text-light); margin-bottom: 32px; line-height: 1.7;">Take our 2-minute quiz to match with the right clinician and treatment. No pressure - just honest guidance.</p>
+                <button class="btn-primary" onclick="showView('quiz')" style="padding: 16px 40px; font-size: 0.95rem;">Book a Free Call</button>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="faq-section reveal reveal-delay-2">
+            <div class="section-header">
+                <h2>Your Questions, Answered</h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item" onclick="this.classList.toggle('active')">
+                    <div class="faq-question">
+                        <span>Are treatments suitable for sensitive or reactive skin?</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        Yes. Every treatment is fully customized for your skin type and sensitivity level. We use only gentle botanical actives reviewed by dermatologists - no harsh acids, synthetic fragrances, or known irritants. During your consultation, we run a patch test and adjust every protocol to ensure comfort and safety, even for the most reactive skin.
+                    </div>
+                </div>
+                <div class="faq-item" onclick="this.classList.toggle('active')">
+                    <div class="faq-question">
+                        <span>How do I book an appointment?</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        Click any "Book This Treatment" button or "Book a Free Consultation" to take our short matching quiz. Select your location, treatment interest, and preferred contact method. Our care team will reach out within 24 hours to schedule your visit at a time that works for you.
+                    </div>
+                </div>
+                <div class="faq-item" onclick="this.classList.toggle('active')">
+                    <div class="faq-question">
+                        <span>What should I expect during my first visit?</span>
+                        <svg class="faq-icon" width="20" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        Your first visit begins with a skin consultation of about 30 minutes in a private, tranquil suite. We'll discuss your goals, analyze your skin under calibrated lighting, and create a personalized treatment plan using only clean, sustainable products. You'll have time to ask questions, review ingredients, and feel confident before any treatment begins.
+                    </div>
+                </div>
+                <div class="faq-item" onclick="this.classList.toggle('active')">
+                    <div class="faq-question">
+                        <span>Do you offer payment plans or membership options?</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        Yes. We offer flexible payment plans through our wellness membership program - starting at $149/month for quarterly treatments with 15% off products and priority booking. No hidden fees, cancel anytime. We also partner with Affirm for 0% APR financing on treatment series. Details discussed during your consultation.
+                    </div>
+                </div>
+                <div class="faq-item" onclick="this.classList.toggle('active')">
+                    <div class="faq-question">
+                        <span>What makes your products eco-friendly?</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        Every product in our clinic meets our Clean Standard: certified organic or ingredients harvested from the wild, biodegradable formulas, recyclable or refillable packaging, carbon neutral manufacturing, and Leaping Bunny certified cruelty free. We audit our supply chain annually and publish our sustainability report for full transparency.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ABOUT VIEW -->
+    <div id="about-view" class="view about-view">
+        <div class="about-container">
+            <header class="about-header">
+                <h2>Our Philosophy</h2>
+            </header>
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="closeyoureyes.jpg" alt="Tranquil medspa interior with natural materials" loading="lazy">
+                </div>
+                <div class="about-values">
+                    <article class="value-item">
+                        <h3>Nature as Clinical Partner</h3>
+                        <p>We don't just use natural ingredients - we formulate with them at clinical concentrations. Our peptide complexes derived from plants, botanical stem cells, and enzymatic actives deliver measurable results without synthetic fillers.</p>
+                    </article>
+                    <article class="value-item">
+                        <h3>Zero-Waste Commitment</h3>
+                        <p>From refillable glass serum bottles to compostable treatment wraps, we've eliminated plastics meant for one use from our clinical rooms. Our linen program uses organic cotton certified to the GOTS standard, laundered with detergents made from plants.</p>
+                    </article>
+                    <article class="value-item">
+                        <h3>Transparent Sourcing</h3>
+                        <p>Every ingredient traces back to its farm or lab. We partner with regenerative agriculture cooperatives and green chemistry labs. Our annual sustainability report details water usage, carbon footprint, and fair trade practices.</p>
+                    </article>
+                    <article class="value-item">
+                        <h3>Sanctuary, Not Clinic</h3>
+                        <p>Our spaces are designed for nervous system regulation - biophilic design, circadian lighting, materials that dampen sound, and air scented with therapeutic aromas. Healing happens when the body feels safe.</p>
+                    </article>
+                    <div class="about-cta">
+                        <button class="btn-primary" onclick="showView('quiz')">Book a Free Call</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUIZ / BOOK A CALL VIEW -->
+    <div id="quiz-view" class="view quiz-view">
+        <div class="quiz-card">
+            <div class="quiz-header">
+                <h2>Let's Find Your Perfect Treatment</h2>
+                <p>A few questions to match you with the right clinician and protocol</p>
+            </div>
+
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+            <form onsubmit="handleQuizSubmit(event)">
+                <!-- Step 1: Location -->
+                <div class="form-step active" id="step1">
+                    <div class="form-group">
+                        <label for="location">Select Your Location</label>
+                        <select id="location" required>
+                            <option value="">Choose a studio</option>
+                            <option value="nyc">New York - Soho</option>
+                            <option value="toronto">Toronto - Yorkville</option>
+                            <option value="la">Los Angeles - Brentwood</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Step 2: Service Interest -->
+                <div class="form-step" id="step2">
+                    <div class="form-group">
+                        <label for="service">What are you looking for?</label>
+                        <select id="service" required>
+                            <option value="">Select a treatment</option>
+                            <option value="glow">Signature Glow Facial</option>
+                            <option value="sculpt">Advanced Collagen Sculpt</option>
+                            <option value="laser">Laser Skin Renewal</option>
+                            <option value="custom">Custom Treatment Plan</option>
+                            <option value="unsure">Not sure - need guidance</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Step 3: How did you hear -->
+                <div class="form-step" id="step3">
+                    <div class="form-group">
+                        <label>How did you hear about us?</label>
+                        <div class="radio-group" id="sourceGroup">
+                            <label class="radio-option"><input type="radio" name="source" value="local" required><span>Locally / Word of mouth</span></label>
+                            <label class="radio-option"><input type="radio" name="source" value="social"><span>Instagram / Social Media</span></label>
+                            <label class="radio-option"><input type="radio" name="source" value="search"><span>Google Search</span></label>
+                            <label class="radio-option"><input type="radio" name="source" value="referral"><span>Friend / Referral</span></label>
+                            <label class="radio-option"><input type="radio" name="source" value="press"><span>Press / Magazine</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Contact info -->
+                <div class="form-step" id="step4">
+                    <div class="form-group">
+                        <label>Where should we send your confirmation?</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-option"><input type="checkbox" name="contact" value="email" checked> Email</label>
+                            <label class="checkbox-option"><input type="checkbox" name="contact" value="phone"> Phone</label>
+                            <label class="checkbox-option"><input type="checkbox" name="contact" value="text"> Text Message</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="you@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone (optional)</label>
+                        <input type="tel" id="phone" placeholder="(555) 000-0000">
+                    </div>
+                </div>
+
+                <div class="form-nav">
+                    <button type="button" class="btn-ghost" id="prevBtn" onclick="prevStep()">Back</button>
+                    <button type="button" class="btn-primary" id="nextBtn" onclick="nextStep()">Next</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" onclick="showView('home')">Demo Medspa</a>
+                <p>Conscious luxury medspa offering clean, effective treatments in a sanctuary designed for your wellbeing and our planet.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Treatments</h4>
+                <ul>
+                    <li><a href="treatments.html?treatment=glow">Signature Glow Facial</a></li>
+                    <li><a href="treatments.html?treatment=sculpt">Collagen Sculpt</a></li>
+                    <li><a href="treatments.html?treatment=laser">Laser Skin Renewal</a></li>
+                    <li><a href="treatments.html">Custom Plans</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Locations</h4>
+                <ul>
+                    <li><a href="#">New York - Soho</a></li>
+                    <li><a href="#">Toronto - Yorkville</a></li>
+                    <li><a href="#">Los Angeles - Brentwood</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Newsletter</a></li>
+                    <li><a href="#">Sustainability Report</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2027 Demo Medspa. designed for lead generation and better conversion - by Ablie
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const hamburger = document.querySelector('header .hamburger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const navLinks = document.getElementById('navLinks');
+            if (hamburger && mobileMenu) {
+                mobileMenu.classList.toggle('active');
+                hamburger.classList.toggle('active');
+                if (navLinks) {
+                    navLinks.classList.toggle('active');
+                    // Header padding adjustment when menu is open
+                    const header = document.querySelector('header');
+                    if (header) {
+                        if (mobileMenu.classList.contains('active')) {
+                            header.style.padding = '8px 5% 0';
+                        } else {
+                            header.style.padding = '';
+                        }
+                    }
+                }
+            }
+        }
+
+        // View switching
+        function showView(viewName) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            const target = document.getElementById(viewName + '-view') || document.getElementById(viewName);
+            if (target) target.classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Quiz form logic
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        function updateProgress() {
+            const pct = (currentStep / totalSteps) * 100;
+            document.getElementById('progressFill').style.width = pct + '%';
+        }
+
+        function showStep(step) {
+            document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+            document.getElementById('prevBtn').style.display = step === 1 ? 'none' : 'inline-flex';
+            document.getElementById('nextBtn').textContent = step === totalSteps ? 'Submit & Book' : 'Next';
+            currentStep = step;
+            updateProgress();
+        }
+
+        function nextStep() {
+            const currentForm = document.getElementById('step' + currentStep);
+            const required = currentForm.querySelectorAll('[required]');
+            let valid = true;
+            required.forEach(el => {
+                if (el.type === 'radio') {
+                    const group = document.querySelectorAll('input[name="' + el.name + '"]');
+                    const checked = Array.from(group).some(r => r.checked);
+                    if (!checked) { valid = false; el.closest('.radio-group').style.borderColor = 'var(--primary)'; }
+                } else if (!el.value) { valid = false; el.style.borderColor = 'var(--primary)'; }
+            });
+            if (!valid) return;
+            if (currentStep < totalSteps) showStep(currentStep + 1);
+            else document.querySelector('form').dispatchEvent(new Event('submit'));
+        }
+
+        function prevStep() {
+            if (currentStep > 1) showStep(currentStep - 1);
+        }
+
+        // Radio option visual selection
+        document.querySelectorAll('.radio-option').forEach(opt => {
+            opt.addEventListener('click', function() {
+                const input = this.querySelector('input');
+                if (input) {
+                    document.querySelectorAll('.radio-option').forEach(o => o.classList.remove('selected'));
+                    this.classList.add('selected');
+                    input.checked = true;
+                }
+            });
+        });
+
+        function handleQuizSubmit(e) {
+            e.preventDefault();
+            const location = document.getElementById('location').value;
+            const service = document.getElementById('service').value;
+            const source = document.querySelector('input[name="source"]:checked')?.value;
+            const contacts = Array.from(document.querySelectorAll('input[name="contact"]:checked')).map(i => i.value).join(', ');
+            const name = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+
+            if (!location || !service || !source || !contacts) {
+                alert('Please complete all required steps.');
+                return;
+            }
+
+            const serviceLabels = {
+                glow: 'Signature Glow Facial',
+                sculpt: 'Advanced Collagen Sculpt',
+                laser: 'Laser Skin Renewal',
+                custom: 'Custom Treatment Plan',
+                unsure: 'Guidance Needed'
+            };
+
+            const locationLabels = { nyc: 'New York - Soho', toronto: 'Toronto - Yorkville', la: 'Los Angeles - Brentwood' };
+
+            alert('Thank you, ' + name + '!\n\nYour consultation request:\n• Location: ' + locationLabels[location] +
+                  '\n• Treatment: ' + serviceLabels[service] +
+                  '\n• Heard via: ' + source +
+                  '\n• Contact: ' + contacts +
+                  '\n• Email: ' + email + (phone ? '\n• Phone: ' + phone : '') +
+                  '\n\nOur care team will reach out within 24 hours to schedule your complimentary consultation.');
+
+            e.target.reset();
+            document.querySelectorAll('.radio-option').forEach(o => o.classList.remove('selected'));
+            showStep(1);
+            showView('home');
+        }
+
+        // Reset form when opening quiz view
+        const quizView = document.getElementById('quiz-view');
+        if (quizView) {
+            const observer = new MutationObserver(() => {
+                if (quizView.classList.contains('active')) {
+                    showStep(1);
+                }
+            });
+            observer.observe(quizView, { attributes: true, attributeFilter: ['class'] });
+        }
+
+        // FAQ keyboard accessibility
+        document.querySelectorAll('.faq-question').forEach(q => {
+            q.setAttribute('tabindex', '0');
+            q.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    q.parentElement.classList.toggle('active');
+                }
+            });
+        });
+
+        // Scroll reveal animations
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+        function initRevealAnimations() {
+            document.querySelectorAll('.reveal').forEach(el => {
+                revealObserver.observe(el);
+            });
+        }
+
+        // Initialize after any view switch
+        function showView(viewName) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            const target = document.getElementById(viewName + '-view') || document.getElementById(viewName);
+            if (target) target.classList.add('active');
+            window.scrollTo(0, 0);
+            // Use setTimeout to allow DOM to settle before observing
+            setTimeout(() => initRevealAnimations(), 50);
+        }
+
+        // Initial reveal setup
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initRevealAnimations);
+        } else {
+            initRevealAnimations();
+        }
+
+        // First visit popup
+        function showFirstVisitPopup() {
+            if (!localStorage.getItem('firstVisitShown')) {
+                localStorage.setItem('firstVisitShown', 'true');
+                setTimeout(() => {
+                    document.getElementById('firstVisitPopup').classList.add('active');
+                }, 1500);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', showFirstVisitPopup);
+
+        function closeFirstVisitPopup() {
+            document.getElementById('firstVisitPopup').classList.remove('active');
+        }
+    </script>
+
+    <!-- First Visit Popup -->
+    <div class="first-visit-popup" id="firstVisitPopup">
+        <div class="popup-content">
+            <button class="popup-close" onclick="closeFirstVisitPopup()" aria-label="Close popup">&times;</button>
+            <h2 class="popup-title">Welcome to Demo Medspa</h2>
+            <p class="popup-text">Enjoy 20% off your first treatment + a free consultation (valued at $150). Limited to the first 10 new clients each week.</p>
+            <div class="popup-cta">
+                <button class="btn-primary" onclick="closeFirstVisitPopup(); showView('quiz')">Claim My Discount</button>
+            </div>
+            <p class="popup-fomo">Offer expires soon - new clients are booking fast!</p>
+        </div>
+    </div>
+</body>
+</html>
